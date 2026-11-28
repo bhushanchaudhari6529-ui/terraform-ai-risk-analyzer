@@ -3,3 +3,28 @@ pipeline:
     - steps:
         - run:
             script: echo "hello world"
+        - name: terraform-ai-validation
+          run:
+            shell: bash
+            script: "echo \"Starting Terraform AI Risk Analyzer\"\r
+
+              \r
+
+              cd terraform\r
+
+              \r
+
+              terraform fmt -check -recursive\r
+
+              \r
+
+              terraform init -backend=false\r
+
+              \r
+
+              terraform validate\r
+
+              \r
+
+              echo \"Terraform validation completed successfully\""
+          id: terraform_ai_validation
